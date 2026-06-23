@@ -11,6 +11,8 @@ type User = {
 };
 
 export default function UsersPage() {
+    const [name, setName] = useState("");
+const [email, setEmail] = useState("");
   const [users, setUsers] = useState<User[]>([
     {
       id: 1,
@@ -34,7 +36,42 @@ export default function UsersPage() {
         Users
       </h1>
 
-      
+      <div className="space-y-4 mb-8">
+  <input
+    placeholder="Name"
+    value={name}
+    onChange={(e) => setName(e.target.value)}
+    className="border p-2 mr-2"
+  />
+
+  <input
+    placeholder="Email"
+    value={email}
+    onChange={(e) => setEmail(e.target.value)}
+    className="border p-2 mr-2"
+  />
+
+  <button
+    className="bg-blue-500 text-white px-4 py-2"
+    onClick={() => {
+      setUsers([
+        ...users,
+        {
+          id: Date.now(),
+          name,
+          email,
+          role: "User",
+          status: "Active",
+        },
+      ]);
+
+      setName("");
+      setEmail("");
+    }}
+  >
+    Invite User
+  </button>
+</div>
 
       <table className="w-full border">
         <thead>
@@ -42,7 +79,7 @@ export default function UsersPage() {
             <th>Name</th>
             <th>Email</th>
             <th>Role</th>
-            <th>Status</th>
+            <th>Actions</th>
           </tr>
         </thead>
 
@@ -52,7 +89,36 @@ export default function UsersPage() {
               <td>{user.name}</td>
               <td>{user.email}</td>
               <td>{user.role}</td>
-              <td>{user.status}</td>
+              <td>
+  <button
+    className="bg-green-500 text-white px-2 py-1 mr-2"
+    onClick={() => {
+      setUsers(
+        users.map((u) =>
+          u.id === user.id
+            ? { ...u, role: "Admin" }
+            : u
+        )
+      );
+    }}
+  >
+    Promote
+  </button>
+  <button
+  className="bg-red-500 text-white px-2 py-1"
+  onClick={() => {
+    setUsers(
+      users.map((u) =>
+        u.id === user.id
+          ? { ...u, status: "Disabled" }
+          : u
+      )
+    );
+  }}
+>
+  Disable
+</button>
+</td>
             </tr>
           ))}
         </tbody>
