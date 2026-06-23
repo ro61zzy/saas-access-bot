@@ -16,6 +16,15 @@ test("invite a new user", async ({ page }) => {
     .click();
 
   await expect(
-    page.getByText("Alice")
+    page.getByRole("cell", {
+      name: "Alice",
+      exact: true,
+    })
+  ).toBeVisible();
+
+  await expect(
+    page.getByRole("cell", {
+      name: "alice@test.com",
+    })
   ).toBeVisible();
 });
