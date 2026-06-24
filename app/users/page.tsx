@@ -76,11 +76,12 @@ const [email, setEmail] = useState("");
       <table className="w-full border">
         <thead>
           <tr className="border-b">
-            <th>Name</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Actions</th>
-          </tr>
+  <th>Name</th>
+  <th>Email</th>
+  <th>Role</th>
+  <th>Status</th>
+  <th>Actions</th>
+</tr>
         </thead>
 
         <tbody>
@@ -89,6 +90,7 @@ const [email, setEmail] = useState("");
               <td>{user.name}</td>
               <td>{user.email}</td>
               <td>{user.role}</td>
+              <td>{user.status}</td>
               <td>
   <button
     className="bg-green-500 text-white px-2 py-1 mr-2"
